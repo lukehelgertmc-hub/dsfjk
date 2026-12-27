@@ -4,6 +4,10 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -34,6 +38,16 @@ public class FarmMenuMod implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config = Config.load(configFile());
+        KeyBinding key = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "Farm-Menü öffnen", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, KeyBinding.Category.MISC));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (key.wasPressed()) {
+                if (client.currentScreen == null) {
+                    reload();
+                    client.setScreen(new FarmScreen());
+                }
+            }
+        });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (open) { open = false; client.setScreen(new FarmScreen()); }
         });
