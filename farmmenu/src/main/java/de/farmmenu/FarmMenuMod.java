@@ -39,7 +39,7 @@ public class FarmMenuMod implements ClientModInitializer {
     public void onInitializeClient() {
         config = Config.load(configFile());
         KeyBinding key = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "Farm-Menü öffnen", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, KeyBinding.Category.MISC));
+                "Farm-Menü öffnen", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_H, KeyBinding.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (key.wasPressed()) {
                 if (client.currentScreen == null) {
